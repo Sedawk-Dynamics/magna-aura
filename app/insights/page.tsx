@@ -8,13 +8,14 @@ import { ArticleCard } from '@/components/insights/article-card'
 import { InsightsExplorer } from '@/components/insights/insights-explorer'
 import { Resources } from '@/components/insights/resources'
 import { ARTICLES } from '@/lib/insights'
+import { pageMetadata } from '@/lib/seo'
 
-export const metadata: Metadata = {
-  title: 'Insights & Resources',
+export const metadata: Metadata = pageMetadata({
+  title: 'Insights on ISO, HSE & Asset Reliability',
   description:
-    'Professional insights, technical guidance and practical resources covering management systems, operational excellence, engineering, asset reliability, food safety and HSE.',
-  alternates: { canonical: '/insights' },
-}
+    'Practical guidance on ISO certification, management systems, operational excellence, engineering, asset reliability, food safety and HSE.',
+  path: '/insights',
+})
 
 export default function InsightsPage() {
   const featured = ARTICLES.filter((a) => a.featured)

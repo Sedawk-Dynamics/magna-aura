@@ -18,6 +18,21 @@ export const CONTACT = {
   address: { lines: ['As Safa, Jeddah 23453', 'Kingdom of Saudi Arabia'] },
 }
 
+export type SocialLink = { network: 'linkedin' | 'facebook'; label: string; href: string }
+
+export const SOCIAL: SocialLink[] = [
+  {
+    network: 'linkedin',
+    label: 'LinkedIn',
+    href: 'https://www.linkedin.com/company/ai-noor-arabia-management-consulting/',
+  },
+  {
+    network: 'facebook',
+    label: 'Facebook',
+    href: 'https://www.facebook.com/profile.php?id=61597315370393',
+  },
+]
+
 /** Brochure of the formally associated firm. Place the PDF at this path in /public. */
 export const ASSOCIATION_BROCHURE_URL = '/documents/al-noor-kuwait-brochure.pdf'
 

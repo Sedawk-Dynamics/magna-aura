@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { Mail, MapPin, Phone } from 'lucide-react'
 import { LinkKuwait, KUWAIT_NAME } from '@/components/site/kuwait-link'
 import { WhatsAppIcon } from '@/components/site/whatsapp-icon'
+import { SocialLinks } from '@/components/site/social-links'
 import { CONTACT, MAIN_NAV, SITE } from '@/lib/site-data'
 import { SERVICES } from '@/lib/services'
 
@@ -21,6 +22,10 @@ export function SiteFooter() {
             />
           </div>
           <p className="max-w-xs text-sm leading-relaxed text-primary-foreground/75">{SITE.description}</p>
+          <div className="flex flex-col gap-2 pt-1">
+            <h2 className="text-sm font-bold">Follow Us</h2>
+            <SocialLinks />
+          </div>
         </div>
 
         <nav aria-label="Quick links" className="flex flex-col gap-3">

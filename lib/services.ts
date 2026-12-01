@@ -954,3 +954,41 @@ export const PILLARS: {
     ],
   },
 ]
+
+/**
+ * Search-result titles and descriptions for each service page.
+ * Titles stay under ~60 characters (before the " | Al-Noor Arabia" suffix) and
+ * descriptions under ~160 so Google shows them in full.
+ */
+export const SERVICE_SEO: Record<string, { title: string; description: string }> = {
+  'iso-integrated-management-systems': {
+    title: 'ISO 9001, 14001 & 45001 Consultants in Saudi Arabia',
+    description:
+      'ISO 9001, 14001, 45001 and IMS consulting across Saudi Arabia: gap assessments, documentation, internal audits and certification readiness.',
+  },
+  'business-operational-excellence': {
+    title: 'Business & Operational Excellence Consulting, Saudi Arabia',
+    description:
+      'Process improvement, Lean Six Sigma, SOPs, KPI frameworks and performance management consulting for organizations in Jeddah and across Saudi Arabia.',
+  },
+  'project-management-engineering-advisory': {
+    title: 'Project Management & Engineering Advisory, Saudi Arabia',
+    description:
+      'PMO governance, project controls, QA/QC and piping, electrical and hydraulic engineering advisory to improve project delivery across Saudi Arabia.',
+  },
+  'asset-management-equipment-reliability': {
+    title: 'Asset Management & Equipment Reliability Consultants',
+    description:
+      'ISO 55001 asset management, RCM, root cause analysis and rotating equipment reliability consulting to reduce failures and extend asset life.',
+  },
+  'food-safety-quality-management': {
+    title: 'ISO 22000, FSSC 22000 & HACCP Consultants, Saudi Arabia',
+    description:
+      'Food safety consulting, implementation, audits and training for ISO 22000, FSSC 22000, HACCP and BRCGS certification for food businesses in Saudi Arabia.',
+  },
+  'hse-environmental-sustainability': {
+    title: 'HSE & Environmental Consultants in Saudi Arabia',
+    description:
+      'HSE, process safety and environmental consulting in Saudi Arabia: risk assessments, site inspections, safety management systems and compliance.',
+  },
+}

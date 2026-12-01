@@ -10,13 +10,14 @@ import { Stagger, StaggerItem } from '@/components/site/reveal'
 import { Industries } from '@/components/home/industries'
 import { SERVICES } from '@/lib/services'
 import { ICONS } from '@/lib/icons'
+import { pageMetadata } from '@/lib/seo'
 
-export const metadata: Metadata = {
-  title: 'Our Services',
+export const metadata: Metadata = pageMetadata({
+  title: 'ISO, HSE, Engineering & Reliability Consulting',
   description:
-    'ISO & management systems, business excellence, project & engineering advisory, asset reliability, food safety and HSE consulting in Saudi Arabia.',
-  alternates: { canonical: '/services' },
-}
+    'ISO & management systems, operational excellence, project & engineering advisory, asset reliability, food safety and HSE consulting across Saudi Arabia.',
+  path: '/services',
+})
 
 export default function ServicesPage() {
   return (

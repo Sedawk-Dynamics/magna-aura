@@ -7,12 +7,14 @@ import { VisionMissionValues } from '@/components/about/vision-mission-values'
 import { Expertise } from '@/components/about/expertise'
 import { Team } from '@/components/about/team'
 import { ABOUT } from '@/lib/site-data'
+import { pageMetadata } from '@/lib/seo'
 
-export const metadata: Metadata = {
-  title: 'About Us',
-  description: ABOUT.intro,
-  alternates: { canonical: '/about' },
-}
+export const metadata: Metadata = pageMetadata({
+  title: 'About Our Management & Technical Consultants',
+  description:
+    'Meet Al-Noor Arabia, a Jeddah-based consultancy with 25+ years of experience in ISO, project management, engineering and asset reliability consulting.',
+  path: '/about',
+})
 
 export default function AboutPage() {
   return (

@@ -6,7 +6,8 @@ import { SiteHeader } from '@/components/site/site-header'
 import { SiteFooter } from '@/components/site/site-footer'
 import { MotionProvider } from '@/components/site/motion-provider'
 import { WhatsAppFloat } from '@/components/site/whatsapp-float'
-import { CONTACT, SITE } from '@/lib/site-data'
+import { SITE } from '@/lib/site-data'
+import { jsonLd, siteStructuredData } from '@/lib/seo'
 import './globals.css'
 
 const manrope = Manrope({
@@ -18,7 +19,9 @@ const manrope = Manrope({
 /** Google tag (Tag Manager container) used for Google Analytics. */
 const GTM_ID = 'GTM-5XPFGTVS'
 
-const DEFAULT_TITLE = `${SITE.name} | ISO, Engineering & Asset Reliability Consultancy`
+const DEFAULT_TITLE = `ISO & Management Consultants in Jeddah, KSA | ${SITE.shortName}`
+const DEFAULT_DESCRIPTION =
+  'Jeddah-based consultancy for ISO 9001, 14001, 45001 & 22000, HSE, project & engineering advisory and asset reliability across Saudi Arabia.'
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
@@ -26,13 +29,15 @@ export const metadata: Metadata = {
     default: DEFAULT_TITLE,
     template: `%s | ${SITE.shortName}`,
   },
-  description: SITE.description,
+  description: DEFAULT_DESCRIPTION,
   keywords: [
     'ISO consultancy Saudi Arabia',
+    'ISO consultants Jeddah',
     'ISO 9001 consultant Jeddah',
-    'ISO 14001 consultant',
-    'ISO 45001 consultant',
+    'ISO 14001 consultant Saudi Arabia',
+    'ISO 45001 consultant Saudi Arabia',
     'ISO 22000 food safety consultant',
+    'FSSC 22000 consultant',
     'integrated management systems',
     'HSE consultancy Saudi Arabia',
     'process safety consultant',
@@ -41,32 +46,39 @@ export const metadata: Metadata = {
     'project management consultancy Saudi Arabia',
     'engineering advisory Jeddah',
     'business excellence consultancy',
+    'management consulting Jeddah',
     'Al-Noor Arabia',
   ],
   applicationName: SITE.shortName,
-  authors: [{ name: SITE.name }],
+  authors: [{ name: SITE.name, url: SITE.url }],
   creator: SITE.name,
   publisher: SITE.name,
+  category: 'business',
   alternates: { canonical: '/' },
+  formatDetection: { telephone: true, email: true, address: true },
   openGraph: {
     type: 'website',
     locale: 'en_SA',
     siteName: SITE.name,
     title: DEFAULT_TITLE,
-    description: SITE.description,
+    description: DEFAULT_DESCRIPTION,
     url: SITE.url,
-    images: [{ url: '/image.png', width: 80, height: 82, alt: SITE.name }],
   },
   twitter: {
-    card: 'summary',
+    card: 'summary_large_image',
     title: DEFAULT_TITLE,
-    description: SITE.description,
-    images: ['/image.png'],
+    description: DEFAULT_DESCRIPTION,
   },
   robots: {
     index: true,
     follow: true,
-    googleBot: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1 },
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+      'max-video-preview': -1,
+    },
   },
   verification: {
     google: 'Tcsde71UDiifFB0Irb63AC5EwORmflgZwIJru8wmOUg',
@@ -76,42 +88,15 @@ export const metadata: Metadata = {
     shortcut: '/image.png',
     apple: '/image.png',
   },
+  other: {
+    'geo.region': 'SA-02',
+    'geo.placename': 'Jeddah',
+  },
 }
 
 export const viewport: Viewport = {
   colorScheme: 'light',
   themeColor: '#0b2a5b',
-}
-
-/** Organization / local business details for search engines (schema.org). */
-const structuredData = {
-  '@context': 'https://schema.org',
-  '@type': 'ProfessionalService',
-  name: SITE.name,
-  alternateName: SITE.shortName,
-  url: SITE.url,
-  logo: `${SITE.url}/image.png`,
-  description: SITE.description,
-  telephone: CONTACT.phone.display,
-  email: CONTACT.email.display,
-  address: {
-    '@type': 'PostalAddress',
-    streetAddress: 'As Safa',
-    addressLocality: 'Jeddah',
-    postalCode: '23453',
-    addressCountry: 'SA',
-  },
-  areaServed: { '@type': 'Country', name: 'Saudi Arabia' },
-  knowsAbout: [
-    'ISO 9001',
-    'ISO 14001',
-    'ISO 45001',
-    'ISO 22000',
-    'Integrated management systems',
-    'HSE and process safety',
-    'Asset management and equipment reliability',
-    'Project management and engineering advisory',
-  ],
 }
 
 export default function RootLayout({
@@ -132,7 +117,7 @@ gtag('js', new Date());`}
             </Script>
           </>
         )}
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(siteStructuredData())} />
         <MotionProvider>
           <a
             href="#main"

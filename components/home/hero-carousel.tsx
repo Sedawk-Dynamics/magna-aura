@@ -136,6 +136,11 @@ export function HeroCarousel() {
       <div className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-32 bg-gradient-to-t from-navy-deep/70 to-transparent" />
 
       <div className="mx-auto flex min-h-[560px] max-w-7xl flex-col justify-center gap-10 px-6 py-16 md:min-h-[620px]">
+        {/* One stable, descriptive H1 for search engines and screen readers; slide headlines rotate below it. */}
+        <h1 className="sr-only">
+          Al-Noor Arabia Management Consulting: ISO, HSE, Project &amp; Engineering Advisory and Asset Reliability
+          Consultants in Jeddah, Saudi Arabia
+        </h1>
         <AnimatePresence mode="wait">
           <motion.div
             key={selected}
@@ -155,13 +160,13 @@ export function HeroCarousel() {
             >
               {slide.eyebrow}
             </motion.p>
-            <motion.h1
+            <motion.p
               variants={{ hidden: { opacity: 0, y: 24 }, show: { opacity: 1, y: 0, transition: { ease: EASE, duration: 0.7 } } }}
               className="text-5xl leading-[1.02] font-extrabold md:text-6xl lg:text-7xl"
             >
               {slide.lead}
               <span className="block text-brand-green">{slide.accent}</span>
-            </motion.h1>
+            </motion.p>
             <motion.ul
               variants={{ hidden: { opacity: 0, y: 16 }, show: { opacity: 1, y: 0, transition: { ease: EASE, duration: 0.6 } } }}
               className="flex flex-wrap gap-2"

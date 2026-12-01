@@ -8,6 +8,7 @@ import { ChevronDown, Mail, Menu, Phone, X } from 'lucide-react'
 import { Logo } from '@/components/site/logo'
 import { CtaLink } from '@/components/site/cta-link'
 import { WhatsAppIcon } from '@/components/site/whatsapp-icon'
+import { SocialLinks } from '@/components/site/social-links'
 import { CONTACT, MAIN_NAV } from '@/lib/site-data'
 import { SERVICES } from '@/lib/services'
 import { cn } from '@/lib/utils'
@@ -79,6 +80,7 @@ export function SiteHeader() {
             {CONTACT.email.display}
           </a>
           <span className="ml-auto text-primary-foreground/70">Jeddah, Kingdom of Saudi Arabia</span>
+          <SocialLinks size="sm" />
         </div>
       </div>
 
@@ -246,6 +248,7 @@ export function SiteHeader() {
                 <a href={CONTACT.email.href} className="inline-flex items-center gap-2 break-all">
                   <Mail className="size-4" aria-hidden="true" /> {CONTACT.email.display}
                 </a>
+                <SocialLinks tone="light" className="pt-2" />
               </li>
             </ul>
           </motion.div>

@@ -6,6 +6,7 @@ import type { VisualKind } from '@/lib/visuals'
 import { motion } from 'motion/react'
 import { ChevronRight } from 'lucide-react'
 import { LinkKuwait } from '@/components/site/kuwait-link'
+import { breadcrumbStructuredData, jsonLd } from '@/lib/seo-utils'
 
 const EASE = [0.22, 1, 0.36, 1] as const
 
@@ -30,6 +31,7 @@ export function PageHero({
 }) {
   return (
     <section className="relative isolate overflow-hidden bg-navy-deep text-primary-foreground">
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(breadcrumbStructuredData(breadcrumbs))} />
       <motion.div
         className="absolute inset-y-0 right-0 -z-10 w-full lg:w-[62%]"
         initial={{ scale: 1.08, opacity: 0 }}

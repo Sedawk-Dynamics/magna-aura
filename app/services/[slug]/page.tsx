@@ -9,7 +9,8 @@ import { ServiceStandards } from '@/components/services/service-standards'
 import { LinkKuwait } from '@/components/site/kuwait-link'
 import { RelatedInsights } from '@/components/services/related-insights'
 import { OtherServices } from '@/components/services/other-services'
-import { SERVICES, getService } from '@/lib/services'
+import { SERVICES, SERVICE_SEO, getService } from '@/lib/services'
+import { ORG_REF, absoluteUrl, jsonLd, pageMetadata } from '@/lib/seo'
 
 export function generateStaticParams() {
   return SERVICES.map((s) => ({ slug: s.slug }))
@@ -19,11 +20,12 @@ export async function generateMetadata({ params }: PageProps<'/services/[slug]'>
   const { slug } = await params
   const service = getService(slug)
   if (!service) return {}
-  return {
-    title: service.title,
-    description: service.intro,
-    alternates: { canonical: `/services/${service.slug}` },
-  }
+  const seo = SERVICE_SEO[service.slug]
+  return pageMetadata({
+    title: seo?.title ?? service.title,
+    description: seo?.description ?? service.intro,
+    path: `/services/${service.slug}`,
+  })
 }
 
 export default async function ServicePage({ params }: PageProps<'/services/[slug]'>) {
@@ -31,8 +33,36 @@ export default async function ServicePage({ params }: PageProps<'/services/[slug
   const service = getService(slug)
   if (!service) notFound()
 
+  const url = absoluteUrl(`/services/${service.slug}`)
+  const structuredData = {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    '@id': `${url}#service`,
+    name: service.title,
+    serviceType: service.title,
+    description: service.intro,
+    url,
+    provider: ORG_REF,
+    areaServed: { '@type': 'Country', name: 'Saudi Arabia' },
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: service.title,
+      itemListElement: service.groups.flatMap((g) =>
+        g.items.map((item) => ({
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Service',
+            name: item.title,
+            ...(item.description ? { description: item.description } : {}),
+          },
+        })),
+      ),
+    },
+  }
+
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(structuredData)} />
       <PageHero
         eyebrow="Our Services"
         titleLead={service.titleLead}

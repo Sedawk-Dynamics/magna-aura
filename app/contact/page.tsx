@@ -6,14 +6,16 @@ import { CtaBand } from '@/components/site/cta-band'
 import { Reveal, Stagger, StaggerItem } from '@/components/site/reveal'
 import { WhatsAppIcon } from '@/components/site/whatsapp-icon'
 import { ContactForm } from '@/components/contact/contact-form'
+import { SocialLinks } from '@/components/site/social-links'
 import { CONTACT } from '@/lib/site-data'
+import { pageMetadata } from '@/lib/seo'
 
-export const metadata: Metadata = {
-  title: 'Contact Us',
+export const metadata: Metadata = pageMetadata({
+  title: 'Contact ISO & Management Consultants, Jeddah',
   description:
-    'Connect with Al-Noor Arabia Management Consulting to discuss your consultancy needs, technical requirements or upcoming projects.',
-  alternates: { canonical: '/contact' },
-}
+    'Contact Al-Noor Arabia in As Safa, Jeddah. Call +966 56 142 5145, WhatsApp us or email our team to discuss ISO, HSE or engineering consulting.',
+  path: '/contact',
+})
 
 const CHANNELS = [
   {
@@ -105,6 +107,14 @@ export default function ContactPage() {
                 </span>
               ))}
             </address>
+          </Reveal>
+
+          <Reveal className="flex flex-wrap items-center justify-between gap-4 rounded-xl border bg-card p-5">
+            <span className="flex flex-col gap-0.5">
+              <span className="text-lg font-extrabold">Follow Us</span>
+              <span className="text-sm text-muted-foreground">News, insights and updates from our team.</span>
+            </span>
+            <SocialLinks tone="light" />
           </Reveal>
         </div>
 

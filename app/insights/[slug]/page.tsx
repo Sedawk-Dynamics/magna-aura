@@ -8,6 +8,7 @@ import { Reveal } from '@/components/site/reveal'
 import { RelatedInsights } from '@/components/services/related-insights'
 import { ARTICLES, formatDate, getArticle, getTopic } from '@/lib/insights'
 import { getService } from '@/lib/services'
+import { ORG_REF, absoluteUrl, breadcrumbStructuredData, jsonLd, pageMetadata } from '@/lib/seo'
 
 export function generateStaticParams() {
   return ARTICLES.map((a) => ({ slug: a.slug }))
@@ -17,12 +18,13 @@ export async function generateMetadata({ params }: PageProps<'/insights/[slug]'>
   const { slug } = await params
   const article = getArticle(slug)
   if (!article) return {}
-  return {
+  return pageMetadata({
     title: article.title,
     description: article.excerpt,
-    alternates: { canonical: `/insights/${article.slug}` },
-    openGraph: { type: 'article' },
-  }
+    path: `/insights/${article.slug}`,
+    type: 'article',
+    publishedTime: article.date,
+  })
 }
 
 export default async function ArticlePage({ params }: PageProps<'/insights/[slug]'>) {
@@ -38,8 +40,32 @@ export default async function ArticlePage({ params }: PageProps<'/insights/[slug
     .slice(0, 3)
     .map((a) => a.slug)
 
+  const url = absoluteUrl(`/insights/${article.slug}`)
+  const structuredData = [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'Article',
+      '@id': `${url}#article`,
+      headline: article.title,
+      description: article.excerpt,
+      url,
+      mainEntityOfPage: url,
+      image: absoluteUrl('/opengraph-image'),
+      ...(article.date ? { datePublished: article.date, dateModified: article.date } : {}),
+      ...(topic ? { articleSection: topic.label } : {}),
+      inLanguage: 'en',
+      author: ORG_REF,
+      publisher: ORG_REF,
+    },
+    breadcrumbStructuredData(
+      [{ label: 'Home', href: '/' }, { label: 'Insights & Resources', href: '/insights' }, { label: article.title }],
+      `/insights/${article.slug}`,
+    ),
+  ]
+
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(structuredData)} />
       <article>
         <header className="bg-navy-deep text-primary-foreground">
           <div className="mx-auto flex max-w-4xl flex-col gap-5 px-6 pt-12 pb-32">
