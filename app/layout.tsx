@@ -1,6 +1,7 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
 import { Manrope } from 'next/font/google'
+import Script from 'next/script'
 import { SiteHeader } from '@/components/site/site-header'
 import { SiteFooter } from '@/components/site/site-footer'
 import { MotionProvider } from '@/components/site/motion-provider'
@@ -13,6 +14,9 @@ const manrope = Manrope({
   variable: '--font-manrope',
   display: 'swap',
 })
+
+/** Google tag (Tag Manager container) used for Google Analytics. */
+const GTM_ID = 'GTM-5XPFGTVS'
 
 const DEFAULT_TITLE = `${SITE.name} | ISO, Engineering & Asset Reliability Consultancy`
 
@@ -118,6 +122,16 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${manrope.variable} bg-background`}>
       <body className="antialiased">
+        {process.env.NODE_ENV === 'production' && (
+          <>
+            <Script async src={`https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`} strategy="afterInteractive" />
+            <Script id="google-tag" strategy="afterInteractive">
+              {`window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());`}
+            </Script>
+          </>
+        )}
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
         <MotionProvider>
           <a
