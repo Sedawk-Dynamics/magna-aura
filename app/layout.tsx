@@ -6,8 +6,9 @@ import { SiteHeader } from '@/components/site/site-header'
 import { SiteFooter } from '@/components/site/site-footer'
 import { MotionProvider } from '@/components/site/motion-provider'
 import { WhatsAppFloat } from '@/components/site/whatsapp-float'
+import { VisualPauser } from '@/components/site/visual-pauser'
 import { SITE } from '@/lib/site-data'
-import { jsonLd, siteStructuredData } from '@/lib/seo'
+import { hreflang, jsonLd, siteStructuredData } from '@/lib/seo'
 import './globals.css'
 
 const manrope = Manrope({
@@ -19,9 +20,9 @@ const manrope = Manrope({
 /** Google tag (Tag Manager container) used for Google Analytics. */
 const GTM_ID = 'GTM-5XPFGTVS'
 
-const DEFAULT_TITLE = `ISO & Management Consultants in Jeddah, KSA | ${SITE.shortName}`
+const DEFAULT_TITLE = `ISO & Management Consultants in Saudi Arabia | ${SITE.shortName}`
 const DEFAULT_DESCRIPTION =
-  'Jeddah-based consultancy for ISO 9001, 14001, 45001 & 22000, HSE, project & engineering advisory and asset reliability across Saudi Arabia.'
+  'Jeddah-based consultancy serving Saudi Arabia: ISO 9001, 14001, 45001 & 22000 certification, HSE, project & engineering advisory and asset reliability.'
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
@@ -31,22 +32,14 @@ export const metadata: Metadata = {
   },
   description: DEFAULT_DESCRIPTION,
   keywords: [
-    'ISO consultancy Saudi Arabia',
+    'ISO consultants in Saudi Arabia',
+    'ISO certification Saudi Arabia',
+    'ISO 9001 certification KSA',
+    'management consulting Saudi Arabia',
     'ISO consultants Jeddah',
-    'ISO 9001 consultant Jeddah',
-    'ISO 14001 consultant Saudi Arabia',
-    'ISO 45001 consultant Saudi Arabia',
-    'ISO 22000 food safety consultant',
-    'FSSC 22000 consultant',
-    'integrated management systems',
-    'HSE consultancy Saudi Arabia',
-    'process safety consultant',
-    'asset management consultancy',
-    'rotating equipment reliability',
-    'project management consultancy Saudi Arabia',
-    'engineering advisory Jeddah',
-    'business excellence consultancy',
-    'management consulting Jeddah',
+    'HSE consultants Saudi Arabia',
+    'engineering consultancy Saudi Arabia',
+    'asset reliability consultants Saudi Arabia',
     'Al-Noor Arabia',
   ],
   applicationName: SITE.shortName,
@@ -54,7 +47,7 @@ export const metadata: Metadata = {
   creator: SITE.name,
   publisher: SITE.name,
   category: 'business',
-  alternates: { canonical: '/' },
+  alternates: { canonical: '/', languages: hreflang('/') },
   formatDetection: { telephone: true, email: true, address: true },
   openGraph: {
     type: 'website',
@@ -105,7 +98,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className={`${manrope.variable} bg-background`}>
+    <html lang="en-SA" className={`${manrope.variable} bg-background`}>
       <body className="antialiased">
         {process.env.NODE_ENV === 'production' && (
           <>
@@ -129,6 +122,7 @@ gtag('js', new Date());`}
           <main id="main">{children}</main>
           <SiteFooter />
           <WhatsAppFloat />
+          <VisualPauser />
         </MotionProvider>
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>

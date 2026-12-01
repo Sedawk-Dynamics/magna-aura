@@ -7,10 +7,10 @@ export function Logo({ className, priority = false }: { className?: string; prio
   return (
     <Link href="/" className={cn('inline-flex shrink-0 items-center', className)} aria-label={`${SITE.name} – Home`}>
       <Image
-        src="/images/al-noor-arabia-logo.png"
+        src="/images/al-noor-arabia-logo.webp"
         alt={SITE.name}
-        width={1400}
-        height={325}
+        width={640}
+        height={149}
         priority={priority}
         className="h-12 w-auto sm:h-16"
       />

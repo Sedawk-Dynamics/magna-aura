@@ -11,10 +11,11 @@ import { ARTICLES } from '@/lib/insights'
 import { pageMetadata } from '@/lib/seo'
 
 export const metadata: Metadata = pageMetadata({
-  title: 'Insights on ISO, HSE & Asset Reliability',
+  title: 'ISO & HSE Insights for Saudi Organizations',
   description:
-    'Practical guidance on ISO certification, management systems, operational excellence, engineering, asset reliability, food safety and HSE.',
+    'Practical guidance for organizations in Saudi Arabia on ISO certification, management systems, project delivery, asset reliability, food safety and HSE.',
   path: '/insights',
+  keywords: ['ISO certification guide Saudi Arabia', 'HSE guidance Saudi Arabia', 'ISO 45001 Saudi Arabia', 'food safety certification Saudi Arabia'],
 })
 
 export default function InsightsPage() {
@@ -27,7 +28,7 @@ export default function InsightsPage() {
         titleLead="Expert Perspectives."
         titleAccent="Practical Knowledge."
         subtitle="Better Business Decisions."
-        text="Explore professional insights, industry updates, technical guidance and practical resources covering management systems, operational excellence, engineering, asset reliability, food safety and HSE."
+        text="Explore professional insights, industry updates, technical guidance and practical resources for organizations in Saudi Arabia, covering management systems, operational excellence, engineering, asset reliability, food safety and HSE."
         visual="network"
         breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Insights & Resources' }]}
       >

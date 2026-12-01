@@ -36,6 +36,7 @@ export function pageMetadata({
   type = 'website',
   publishedTime,
   absoluteTitle = false,
+  keywords,
 }: {
   title: string
   description: string
@@ -43,6 +44,8 @@ export function pageMetadata({
   type?: 'website' | 'article'
   publishedTime?: string
   absoluteTitle?: boolean
+  /** Target search phrases for this page (also used in the SEO report's keyword map). */
+  keywords?: string[]
 }): Metadata {
   // Google shows roughly 60 characters of a title; drop the brand suffix when it would push past that.
   const suffixed = `${title} | ${SITE.shortName}`
@@ -51,7 +54,8 @@ export function pageMetadata({
   return {
     title: useAbsolute ? { absolute: title } : title,
     description,
-    alternates: { canonical: path },
+    ...(keywords?.length ? { keywords } : {}),
+    alternates: { canonical: path, languages: hreflang(path) },
     openGraph: {
       type,
       locale: 'en_SA',
@@ -69,6 +73,11 @@ export function pageMetadata({
       images: [SHARE_IMAGE.url],
     },
   }
+}
+
+/** The site is English-language and targets Saudi Arabia, so every page declares en-SA. */
+export function hreflang(path: string) {
+  return { 'en-SA': absoluteUrl(path), 'x-default': absoluteUrl(path) }
 }
 
 /** Organization + WebSite graph rendered on every page. */

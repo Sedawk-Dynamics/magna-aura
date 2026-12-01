@@ -19,10 +19,10 @@ export function Association() {
         <div className="grid items-center gap-6 md:grid-cols-[1fr_auto_1fr]">
           <Reveal className="flex flex-col items-center gap-3 rounded-xl bg-card p-6 text-center shadow-sm md:items-start md:text-left">
             <Image
-              src="/images/al-noor-arabia-logo.png"
+              src="/images/al-noor-arabia-logo.webp"
               alt={SITE.name}
-              width={1400}
-              height={325}
+              width={640}
+              height={149}
               className="h-16 w-auto"
             />
             <p className="text-sm font-semibold text-muted-foreground">Saudi Arabia</p>
@@ -35,11 +35,11 @@ export function Association() {
           <Reveal delay={0.3} className="flex flex-col items-center gap-3 rounded-xl bg-card p-6 text-center shadow-sm md:items-end md:text-right">
             <a href={KUWAIT_URL} target="_blank" rel="noopener noreferrer" aria-label={`${KUWAIT_NAME} (opens in a new tab)`}>
               <Image
-                src="/images/alnoor-kuwait-logo.png"
+                src="/images/alnoor-kuwait-logo.webp"
                 alt={KUWAIT_NAME}
-                width={1200}
-                height={286}
-                className="h-16 w-auto"
+                width={760}
+                height={164}
+                className="h-16 w-auto max-w-full object-contain"
               />
             </a>
             <p className="text-sm font-semibold text-muted-foreground">Kuwait · Established 2010</p>

@@ -14,10 +14,10 @@ export function SiteFooter() {
         <div className="flex flex-col gap-4">
           <div className="w-fit rounded-lg bg-background p-3">
             <Image
-              src="/images/al-noor-arabia-logo.png"
+              src="/images/al-noor-arabia-logo.webp"
               alt={SITE.name}
-              width={1400}
-              height={325}
+              width={640}
+              height={149}
               className="h-14 w-auto"
             />
           </div>

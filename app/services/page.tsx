@@ -13,10 +13,11 @@ import { ICONS } from '@/lib/icons'
 import { pageMetadata } from '@/lib/seo'
 
 export const metadata: Metadata = pageMetadata({
-  title: 'ISO, HSE, Engineering & Reliability Consulting',
+  title: 'ISO, HSE & Engineering Consulting, Saudi Arabia',
   description:
     'ISO & management systems, operational excellence, project & engineering advisory, asset reliability, food safety and HSE consulting across Saudi Arabia.',
   path: '/services',
+  keywords: ['consulting services Saudi Arabia', 'ISO consulting services KSA', 'HSE consulting Saudi Arabia', 'engineering advisory Saudi Arabia'],
 })
 
 export default function ServicesPage() {
@@ -27,7 +28,7 @@ export default function ServicesPage() {
         titleLead="Integrated Consulting"
         titleAccent="Across Six Disciplines."
         subtitle="ISO & Management Systems | Project & Engineering Advisory | Asset Management & Reliability"
-        text="Integrated management consultancy and specialized advisory expertise to strengthen organizational, project and asset performance."
+        text="Integrated management consultancy and specialized advisory expertise to strengthen organizational, project and asset performance for organizations across Saudi Arabia."
         visual="pipeline"
         breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Our Services' }]}
       >

@@ -328,7 +328,7 @@ const SCENES: Record<VisualKind, () => ReactNode> = {
 export function AnimatedVisual({ kind, className }: { kind: VisualKind; className?: string }) {
   const Scene = SCENES[kind]
   return (
-    <div aria-hidden="true" className={cn('absolute inset-0 overflow-hidden bg-navy-deep', className)}>
+    <div aria-hidden="true" className={cn('av-root absolute inset-0 overflow-hidden bg-navy-deep', className)}>
       <div className="absolute inset-0 bg-gradient-to-br from-navy-deep via-navy to-navy-deep" />
       <svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 size-full" focusable="false">
         <Scene />

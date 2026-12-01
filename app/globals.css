@@ -48,7 +48,7 @@
   color-scheme: light;
   --navy: oklch(0.29 0.09 260);
   --navy-deep: oklch(0.22 0.07 260);
-  --brand-blue: oklch(0.6 0.15 245);
+  --brand-blue: oklch(0.55 0.15 245); /* 4.8:1 on white (WCAG AA for text) */
   --brand-green: oklch(0.66 0.17 140);
   --brand-green-strong: oklch(0.52 0.15 145);
 
@@ -95,6 +95,11 @@
 }
 
 /* Animated visuals (components/site/animated-visual.tsx) */
+/* Set by components/site/visual-pauser.tsx while a scene is off screen. */
+.av-root[data-paused] * {
+  animation-play-state: paused !important;
+}
+
 .av-spin {
   animation: av-spin linear infinite;
 }

@@ -28,7 +28,7 @@ export function Team() {
                   <div className="relative aspect-[4/5] bg-secondary">
                     <Image
                       src={m.image}
-                      alt={`Portrait of ${m.name}`}
+                      alt={`${m.name}, ${m.role} at Al-Noor Arabia`}
                       fill
                       sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
                       className="object-cover object-top"

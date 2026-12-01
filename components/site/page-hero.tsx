@@ -63,12 +63,8 @@ export function PageHero({
           </ol>
         </nav>
 
-        <motion.div
-          className="flex max-w-2xl flex-col gap-5"
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, ease: EASE, delay: 0.1 }}
-        >
+        {/* No entrance animation: the headline and intro are the page's largest content, so they paint immediately (LCP). */}
+        <div className="flex max-w-2xl flex-col gap-5">
           <p className="text-xs font-bold tracking-[0.2em] text-brand-green uppercase">{eyebrow}</p>
           <h1 className="text-4xl leading-[1.05] font-extrabold md:text-5xl lg:text-6xl">
             {titleLead}
@@ -79,7 +75,7 @@ export function PageHero({
             <LinkKuwait text={text} />
           </p>
           {children && <div className="flex flex-wrap gap-3 pt-2">{children}</div>}
-        </motion.div>
+        </div>
       </div>
     </section>
   )

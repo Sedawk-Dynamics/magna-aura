@@ -27,6 +27,8 @@ export type Article = {
   readMinutes?: number
   visual: VisualKind
   featured?: boolean
+  /** Target search phrases for the article page. */
+  keywords?: string[]
 }
 
 export const ARTICLES: Article[] = [
@@ -36,8 +38,9 @@ export const ARTICLES: Article[] = [
     excerpt: 'A practical guide to gap assessments, documentation, implementation and certification readiness.',
     topic: 'iso',
     date: '2026-10-15',
-    readMinutes: 6,
+    readMinutes: 3,
     visual: 'network',
+    keywords: ['ISO certification process Saudi Arabia', 'how to get ISO 9001 certification in Saudi Arabia', 'ISO gap assessment', 'SAAC accredited certification'],
     featured: true,
   },
   {
@@ -46,8 +49,9 @@ export const ARTICLES: Article[] = [
     excerpt: 'A practical approach to hazard identification, compliance assessment and corrective action management.',
     topic: 'hse',
     date: '2026-09-28',
-    readMinutes: 5,
+    readMinutes: 3,
     visual: 'globe',
+    keywords: ['HSE risk assessment Saudi Arabia', 'site safety inspection checklist', 'hierarchy of controls', 'heat stress risk assessment'],
     featured: true,
   },
   {
@@ -56,8 +60,9 @@ export const ARTICLES: Article[] = [
     excerpt: 'A comparison to help food-sector organizations identify relevant food safety requirements.',
     topic: 'food',
     date: '2026-09-10',
-    readMinutes: 5,
+    readMinutes: 3,
     visual: 'shield',
+    keywords: ['ISO 22000 vs FSSC 22000 vs BRCGS', 'food safety certification Saudi Arabia', 'SFDA food safety', 'GFSI certification KSA'],
     featured: true,
   },
   {
@@ -66,8 +71,9 @@ export const ARTICLES: Article[] = [
     excerpt: 'How organizations can connect operational processes, measurable objectives and continual improvement.',
     topic: 'opex',
     date: '2026-09-05',
-    readMinutes: 5,
+    readMinutes: 2,
     visual: 'gears',
+    keywords: ['KPI framework', 'KPI development Saudi Arabia', 'leading and lagging indicators', 'performance management consulting'],
   },
   {
     slug: 'project-delivery-governance',
@@ -75,8 +81,9 @@ export const ARTICLES: Article[] = [
     excerpt: 'The role of project controls, contractor performance monitoring and quality assurance in successful delivery.',
     topic: 'project',
     date: '2026-08-22',
-    readMinutes: 5,
+    readMinutes: 2,
     visual: 'pipeline',
+    keywords: ['project governance Saudi Arabia', 'project controls', 'project QA/QC', 'contractor performance management'],
   },
   {
     slug: 'equipment-reliability-rcm-rca',
@@ -84,15 +91,18 @@ export const ARTICLES: Article[] = [
     excerpt: 'Understanding equipment criticality, recurring failures and maintenance optimization.',
     topic: 'asset',
     date: '2026-08-12',
-    readMinutes: 5,
+    readMinutes: 2,
     visual: 'chart',
+    keywords: ['reliability centered maintenance Saudi Arabia', 'root cause analysis', 'equipment criticality assessment', 'MTBF MTTR'],
   },
   {
     slug: 'iso-45001-industrial-operations',
     title: 'Key Considerations for ISO 45001 Implementation in Industrial Operations',
     excerpt: 'Practical steps to strengthen occupational health and safety management systems in industrial environments.',
     topic: 'iso',
+    readMinutes: 2,
     visual: 'network',
+    keywords: ['ISO 45001 implementation Saudi Arabia', 'ISO 45001 industrial', 'occupational health and safety management system KSA', 'contractor safety management'],
   },
 ]
 

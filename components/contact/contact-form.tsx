@@ -227,7 +227,7 @@ export function ContactForm() {
               </div>
             </Field>
             <Field id="service" label="Service Interested In" required error={errors.service}>
-              <select id="service" name="service" value={fields.service} onChange={set('service')} className={cn(inputClass, !fields.service && 'text-muted-foreground/70')} {...describe('service')}>
+              <select id="service" name="service" value={fields.service} onChange={set('service')} className={cn(inputClass, !fields.service && 'text-muted-foreground')} {...describe('service')}>
                 <option value="">Select a service</option>
                 {SERVICES.map((s) => (
                   <option key={s.slug} value={s.title}>

@@ -25,6 +25,7 @@ export async function generateMetadata({ params }: PageProps<'/services/[slug]'>
     title: seo?.title ?? service.title,
     description: seo?.description ?? service.intro,
     path: `/services/${service.slug}`,
+    keywords: seo?.keywords,
   })
 }
 

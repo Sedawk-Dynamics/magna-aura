@@ -141,7 +141,7 @@ export function HeroCarousel() {
           Al-Noor Arabia Management Consulting: ISO, HSE, Project &amp; Engineering Advisory and Asset Reliability
           Consultants in Jeddah, Saudi Arabia
         </h1>
-        <AnimatePresence mode="wait">
+        <AnimatePresence mode="wait" initial={false}>
           <motion.div
             key={selected}
             className="flex max-w-2xl flex-col gap-5"

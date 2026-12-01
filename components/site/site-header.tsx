@@ -110,7 +110,7 @@ export function SiteHeader() {
                     </Link>
                     <button
                       type="button"
-                      className="-ml-2 rounded p-1 text-foreground hover:text-brand-green-strong"
+                      className="inline-flex size-7 items-center justify-center rounded text-foreground hover:text-brand-green-strong"
                       aria-expanded={servicesOpen}
                       aria-controls="services-menu"
                       aria-label="Show services"

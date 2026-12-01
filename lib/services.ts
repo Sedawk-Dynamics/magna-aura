@@ -67,7 +67,7 @@ export const SERVICES: Service[] = [
     titleAccent: 'Management Systems',
     tagline: 'Build robust systems, improve performance and drive operational excellence.',
     intro:
-      'Al-Noor Arabia supports organizations with ISO 9001, 14001, 45001, 20121 and Integrated Management Systems (IMS), including audits and certification readiness.',
+      'Al-Noor Arabia supports organizations across Saudi Arabia with ISO 9001, 14001, 45001, 20121 and Integrated Management Systems (IMS), including audits and certification readiness.',
     heroVisual: 'network',
     icon: 'BadgeCheck',
     overviewTitle: 'Management Systems That Strengthen Performance',
@@ -229,7 +229,7 @@ export const SERVICES: Service[] = [
     titleAccent: 'Operational Excellence',
     tagline: 'Improving processes, performance and governance.',
     intro:
-      'Al-Noor Arabia helps organizations strengthen process performance through process improvement, SOPs, KPIs, performance management and continual improvement, supported by audit, risk, governance and compliance services.',
+      'Al-Noor Arabia helps organizations across Saudi Arabia strengthen process performance through process improvement, SOPs, KPIs, performance management and continual improvement, supported by audit, risk, governance and compliance services.',
     heroVisual: 'gears',
     icon: 'TrendingUp',
     overviewTitle: 'From Processes to Performance',
@@ -357,7 +357,7 @@ export const SERVICES: Service[] = [
     titleAccent: 'Engineering Advisory',
     tagline: 'Strengthening Project Delivery. Enhancing Engineering Performance.',
     intro:
-      'Al-Noor Arabia provides project management, delivery assurance and specialized engineering advisory services to improve project execution, technical performance and successful project outcomes.',
+      'Across Saudi Arabia, Al-Noor Arabia provides project management, delivery assurance and specialized engineering advisory services to improve project execution, technical performance and successful project outcomes.',
     heroVisual: 'pipeline',
     icon: 'Network',
     overviewTitle: 'Integrated Project & Engineering Expertise',
@@ -508,7 +508,7 @@ export const SERVICES: Service[] = [
     titleAccent: 'Equipment Reliability',
     tagline: 'Optimizing Asset Performance. Improving Equipment Reliability.',
     intro:
-      'Al-Noor Arabia provides asset management, maintenance optimization and rotating-equipment reliability advisory services to improve equipment availability, reduce recurring failures and strengthen asset lifecycle performance.',
+      'Across Saudi Arabia, Al-Noor Arabia provides asset management, maintenance optimization and rotating-equipment reliability advisory services to improve equipment availability, reduce recurring failures and strengthen asset lifecycle performance.',
     heroVisual: 'gears',
     icon: 'Settings',
     overviewTitle: 'Improving Asset Performance Throughout the Lifecycle',
@@ -651,7 +651,7 @@ export const SERVICES: Service[] = [
     titleAccent: 'Quality Management',
     tagline: 'Strengthening Food Safety. Building Consumer Confidence.',
     intro:
-      'Al-Noor Arabia provides food safety and quality management consulting, implementation, auditing and training services, supported by the international expertise of Al-Noor International Consultants, Kuwait. Our services help organizations ensure safe food production, meet regulatory requirements and achieve internationally recognized food safety certifications.',
+      'Al-Noor Arabia provides food safety and quality management consulting, implementation, auditing and training services, supported by the international expertise of Al-Noor International Consultants, Kuwait. Our services help organizations in Saudi Arabia ensure safe food production, meet regulatory requirements and achieve internationally recognized food safety certifications.',
     heroVisual: 'shield',
     icon: 'ShieldCheck',
     overviewTitle: 'Comprehensive Food Safety & Quality Solutions',
@@ -787,7 +787,7 @@ export const SERVICES: Service[] = [
     titleAccent: 'Sustainability',
     tagline: 'Protecting People. Strengthening Compliance. Advancing Sustainability.',
     intro:
-      'Al-Noor Arabia provides Health, Safety & Environment (HSE) and environmental sustainability consulting services to help organizations manage operational risks, improve workplace safety, ensure environmental compliance and adopt sustainable practices.',
+      'Al-Noor Arabia provides Health, Safety & Environment (HSE) and environmental sustainability consulting services to help organizations across Saudi Arabia manage operational risks, improve workplace safety, ensure environmental compliance and adopt sustainable practices.',
     heroVisual: 'shield',
     icon: 'Leaf',
     overviewTitle: 'Building Safer, More Sustainable Operations',
@@ -960,35 +960,41 @@ export const PILLARS: {
  * Titles stay under ~60 characters (before the " | Al-Noor Arabia" suffix) and
  * descriptions under ~160 so Google shows them in full.
  */
-export const SERVICE_SEO: Record<string, { title: string; description: string }> = {
+export const SERVICE_SEO: Record<string, { title: string; description: string; keywords: string[] }> = {
   'iso-integrated-management-systems': {
     title: 'ISO 9001, 14001 & 45001 Consultants in Saudi Arabia',
     description:
       'ISO 9001, 14001, 45001 and IMS consulting across Saudi Arabia: gap assessments, documentation, internal audits and certification readiness.',
+    keywords: ['ISO consultants in Saudi Arabia', 'ISO 9001 certification Saudi Arabia', 'ISO 14001 consultant KSA', 'ISO 45001 certification Saudi Arabia', 'integrated management system consultant Jeddah'],
   },
   'business-operational-excellence': {
-    title: 'Business & Operational Excellence Consulting, Saudi Arabia',
+    title: 'Operational Excellence Consulting, Saudi Arabia',
     description:
-      'Process improvement, Lean Six Sigma, SOPs, KPI frameworks and performance management consulting for organizations in Jeddah and across Saudi Arabia.',
+      'Process improvement, Lean Six Sigma, SOPs, KPI frameworks and performance management consulting for organizations across Saudi Arabia.',
+    keywords: ['business excellence consulting Saudi Arabia', 'operational excellence consultant KSA', 'Lean Six Sigma consulting Saudi Arabia', 'KPI framework consultant Jeddah'],
   },
   'project-management-engineering-advisory': {
     title: 'Project Management & Engineering Advisory, Saudi Arabia',
     description:
       'PMO governance, project controls, QA/QC and piping, electrical and hydraulic engineering advisory to improve project delivery across Saudi Arabia.',
+    keywords: ['project management consultancy Saudi Arabia', 'PMO consultant KSA', 'engineering advisory Saudi Arabia', 'project QA/QC consultant Jeddah', 'piping engineering consultant Saudi Arabia'],
   },
   'asset-management-equipment-reliability': {
-    title: 'Asset Management & Equipment Reliability Consultants',
+    title: 'Asset Management & Reliability Consultants, KSA',
     description:
-      'ISO 55001 asset management, RCM, root cause analysis and rotating equipment reliability consulting to reduce failures and extend asset life.',
+      'ISO 55001 asset management, RCM, root cause analysis and rotating equipment reliability consulting for industrial facilities across Saudi Arabia.',
+    keywords: ['asset management consultant Saudi Arabia', 'ISO 55001 Saudi Arabia', 'reliability engineering consultant KSA', 'rotating equipment reliability Saudi Arabia', 'RCM consultant Saudi Arabia'],
   },
   'food-safety-quality-management': {
     title: 'ISO 22000, FSSC 22000 & HACCP Consultants, Saudi Arabia',
     description:
       'Food safety consulting, implementation, audits and training for ISO 22000, FSSC 22000, HACCP and BRCGS certification for food businesses in Saudi Arabia.',
+    keywords: ['food safety consultant Saudi Arabia', 'ISO 22000 certification Saudi Arabia', 'FSSC 22000 consultant KSA', 'HACCP certification Jeddah', 'BRCGS consultant Saudi Arabia'],
   },
   'hse-environmental-sustainability': {
     title: 'HSE & Environmental Consultants in Saudi Arabia',
     description:
       'HSE, process safety and environmental consulting in Saudi Arabia: risk assessments, site inspections, safety management systems and compliance.',
+    keywords: ['HSE consultants Saudi Arabia', 'process safety consultant KSA', 'environmental consultant Saudi Arabia', 'HSE risk assessment Jeddah'],
   },
 }

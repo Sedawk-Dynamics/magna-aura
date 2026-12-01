@@ -10,10 +10,11 @@ import { ABOUT } from '@/lib/site-data'
 import { pageMetadata } from '@/lib/seo'
 
 export const metadata: Metadata = pageMetadata({
-  title: 'About Our Management & Technical Consultants',
+  title: 'About Our Consultants in Jeddah, Saudi Arabia',
   description:
-    'Meet Al-Noor Arabia, a Jeddah-based consultancy with 25+ years of experience in ISO, project management, engineering and asset reliability consulting.',
+    'Meet Al-Noor Arabia, a Jeddah-based management and technical consultancy serving Saudi Arabia, with 25+ years of ISO, project and engineering experience.',
   path: '/about',
+  keywords: ['management consultants Saudi Arabia', 'consulting firm Jeddah', 'ISO consultants Jeddah', 'Al-Noor Arabia team'],
 })
 
 export default function AboutPage() {

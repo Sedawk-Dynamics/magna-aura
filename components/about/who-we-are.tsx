@@ -32,11 +32,11 @@ export function WhoWeAre() {
         </div>
         <div className="flex flex-col gap-5 rounded-xl border bg-card p-6 shadow-sm">
           <Image
-            src="/images/alnoor-kuwait-logo.png"
+            src="/images/alnoor-kuwait-logo.webp"
             alt={KUWAIT_NAME}
-            width={1200}
-            height={286}
-            className="h-20 w-auto self-start"
+            width={760}
+            height={164}
+            className="h-auto max-h-20 w-full max-w-sm self-start object-contain object-left"
           />
           <p className="text-base leading-relaxed text-muted-foreground">
             <LinkKuwait text={ASSOCIATION.text} />

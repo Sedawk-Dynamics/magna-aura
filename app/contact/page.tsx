@@ -11,10 +11,11 @@ import { CONTACT } from '@/lib/site-data'
 import { pageMetadata } from '@/lib/seo'
 
 export const metadata: Metadata = pageMetadata({
-  title: 'Contact ISO & Management Consultants, Jeddah',
+  title: 'Contact ISO Consultants in Jeddah, Saudi Arabia',
   description:
-    'Contact Al-Noor Arabia in As Safa, Jeddah. Call +966 56 142 5145, WhatsApp us or email our team to discuss ISO, HSE or engineering consulting.',
+    'Contact Al-Noor Arabia in As Safa, Jeddah, Saudi Arabia. Call +966 56 142 5145, WhatsApp or email us to discuss ISO, HSE or engineering consulting.',
   path: '/contact',
+  keywords: ['contact ISO consultant Saudi Arabia', 'ISO consultant Jeddah contact', 'consultancy Jeddah phone number'],
 })
 
 const CHANNELS = [

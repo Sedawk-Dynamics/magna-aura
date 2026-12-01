@@ -73,7 +73,7 @@ export function CardCarousel({
 
       {snaps.length > 1 && (
         <div className="flex items-center justify-between gap-4">
-          <div className="flex items-center gap-2">
+          <div className="flex items-center">
             {snaps.map((_, i) => (
               <button
                 key={i}
@@ -81,15 +81,20 @@ export function CardCarousel({
                 onClick={() => emblaApi?.scrollTo(i)}
                 aria-label={`Go to slide ${i + 1}`}
                 aria-current={i === selected}
-                className={cn(
+                className="group inline-flex h-6 min-w-6 items-center justify-center"
+              >
+                <span
+                  aria-hidden="true"
+                  className={cn(
                   'h-2 rounded-full transition-all',
                   i === selected
                     ? 'w-8 bg-brand-green-strong'
                     : tone === 'dark'
                       ? 'w-2 bg-primary-foreground/30'
                       : 'w-2 bg-border',
-                )}
-              />
+                  )}
+                />
+              </button>
             ))}
           </div>
           <div className="flex gap-2">
